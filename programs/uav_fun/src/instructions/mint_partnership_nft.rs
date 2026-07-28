@@ -32,14 +32,14 @@ pub struct MintPartnershipNft<'info> {
         bump = protocol.bump,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         mut,
@@ -47,7 +47,7 @@ pub struct MintPartnershipNft<'info> {
         bump = nft_config.bump,
         has_one = uav @ UavError::NftMismatch
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: mint/freeze authority PDA
     #[account(
@@ -69,7 +69,7 @@ pub struct MintPartnershipNft<'info> {
         constraint = partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive,
         constraint = partnership.nft_mint == Pubkey::default() @ UavError::NftAlreadyMinted
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: NFT mint PDA — created below
     #[account(mut)]
@@ -82,7 +82,7 @@ pub struct MintPartnershipNft<'info> {
         seeds = [b"pnft", nft_mint.key().as_ref()],
         bump
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     /// CHECK: partner ATA — created idempotently in handler after mint exists
     #[account(mut)]
