@@ -1,0 +1,12 @@
+{
+  "name": "uav.fun",
+  "logo": "https://uavdapp.web.app/uav-program-icon.png?v=4",
+  "description": "uav.fun on-chain UAV partnership protocol — vaults, claims, NFT certificates, and exits.",
+  "project_url": "https://uav.fun",
+  "sdk": "https://dapp.uav.fun",
+  "contacts": ["email:dapp@uav.fun", "twitter:@uavdotfun"],
+  "policy": "https://uav.fun/privacy.html",
+  "preferred_languages": ["en"],
+  "source_code": "https://github.com/uavdotfun/uavprgm",
+  "version": "0.1.0"
+}

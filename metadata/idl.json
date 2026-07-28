@@ -1,0 +1,345 @@
+{
+  "address": "Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV",
+  "metadata": {
+    "name": "uav_fun",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "uav.fun partnership protocol"
+  },
+  "instructions": [
+    {
+      "name": "initialize",
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "create_uav",
+      "discriminator": [
+        120,
+        162,
+        81,
+        26,
+        219,
+        246,
+        130,
+        88
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "update_uav",
+      "discriminator": [
+        33,
+        13,
+        231,
+        144,
+        172,
+        254,
+        22,
+        146
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "buy_partnership",
+      "discriminator": [
+        198,
+        164,
+        42,
+        116,
+        235,
+        168,
+        204,
+        133
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "claim_rewards",
+      "discriminator": [
+        4,
+        144,
+        132,
+        71,
+        116,
+        23,
+        151,
+        80
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "instant_sell",
+      "discriminator": [
+        45,
+        174,
+        93,
+        204,
+        210,
+        186,
+        239,
+        229
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "request_force_exit",
+      "discriminator": [
+        81,
+        188,
+        35,
+        40,
+        211,
+        128,
+        8,
+        60
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "resolve_force_exit",
+      "discriminator": [
+        161,
+        221,
+        198,
+        121,
+        174,
+        58,
+        92,
+        25
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "distribute_split",
+      "discriminator": [
+        98,
+        16,
+        104,
+        210,
+        106,
+        53,
+        245,
+        23
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "record_certificate",
+      "discriminator": [
+        175,
+        9,
+        205,
+        132,
+        83,
+        119,
+        188,
+        220
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "set_paused",
+      "discriminator": [
+        91,
+        60,
+        125,
+        192,
+        176,
+        225,
+        166,
+        218
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "set_reward_mint",
+      "discriminator": [
+        163,
+        98,
+        152,
+        110,
+        111,
+        9,
+        56,
+        94
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "transfer_authority",
+      "discriminator": [
+        48,
+        169,
+        76,
+        72,
+        229,
+        180,
+        55,
+        161
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "set_wallet_status",
+      "discriminator": [
+        96,
+        4,
+        217,
+        204,
+        241,
+        134,
+        42,
+        65
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "set_uav_daily_rewards",
+      "discriminator": [
+        62,
+        103,
+        28,
+        88,
+        133,
+        215,
+        213,
+        237
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "init_uav_nft_config",
+      "discriminator": [
+        112,
+        31,
+        46,
+        20,
+        166,
+        165,
+        192,
+        15
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "set_nft_policy",
+      "discriminator": [
+        131,
+        30,
+        11,
+        162,
+        212,
+        137,
+        53,
+        62
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "migrate_nft_config",
+      "discriminator": [
+        232,
+        154,
+        216,
+        216,
+        39,
+        172,
+        206,
+        22
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "mint_partnership_nft",
+      "discriminator": [
+        238,
+        7,
+        41,
+        251,
+        56,
+        8,
+        165,
+        120
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "set_holder_policy",
+      "discriminator": [
+        79,
+        44,
+        210,
+        209,
+        74,
+        215,
+        124,
+        92
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "reclaim_partnership_nft",
+      "discriminator": [
+        92,
+        95,
+        14,
+        244,
+        183,
+        77,
+        194,
+        71
+      ],
+      "accounts": [],
+      "args": []
+    },
+    {
+      "name": "assign_pooled_nft",
+      "discriminator": [
+        213,
+        130,
+        184,
+        213,
+        150,
+        16,
+        210,
+        110
+      ],
+      "accounts": [],
+      "args": []
+    }
+  ],
+  "accounts": [],
+  "events": [],
+  "errors": [],
+  "types": []
+}

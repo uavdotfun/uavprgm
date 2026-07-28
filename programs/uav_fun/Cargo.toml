@@ -1,0 +1,24 @@
+[package]
+name = "uav_fun"
+version = "0.1.0"
+description = "uav.fun on-chain partnership & economy program"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "uav_fun"
+
+[features]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+cpi = ["no-entrypoint"]
+default = ["no-log-ix-name"]
+logs = []
+idl-build = ["anchor-lang/idl-build", "anchor-spl/idl-build"]
+
+[dependencies]
+anchor-lang = { version = "0.32.1", default-features = false, features = ["init-if-needed", "derive"] }
+anchor-spl = { version = "0.32.1", default-features = false, features = ["token", "associated_token"] }
+solana-security-txt = "1.1.1"
+
