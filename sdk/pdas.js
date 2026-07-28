@@ -1,8 +1,8 @@
-/**
+﻿/**
  * Thin client helpers for the uav.fun Anchor program.
  */
 
-export const UAV_FUN_PROGRAM_ID = 'Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV';
+export const UAV_FUN_PROGRAM_ID = 'aQgXXTEEx9NQ6NogMVypgag68pRcKB52QYUdsnHAUaV';
 
 export function protocolPda(programId = UAV_FUN_PROGRAM_ID) {
   const { PublicKey } = require('@solana/web3.js');

@@ -1,4 +1,4 @@
-# Deterministic build + optional on-chain verify (OtterSec / Explorer)
+﻿# Deterministic build + optional on-chain verify (OtterSec / Explorer)
 # https://github.com/solana-foundation/solana-verifiable-build
 # https://solana.com/docs/programs/verified-builds
 name: verified-build
@@ -15,7 +15,7 @@ on:
       - '.github/workflows/verified-build.yml'
 
 env:
-  PROGRAM_ID: Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV
+  PROGRAM_ID: aQgXXTEEx9NQ6NogMVypgag68pRcKB52QYUdsnHAUaV
   LIBRARY_NAME: uav_fun
   CARGO_TERM_COLOR: always
 

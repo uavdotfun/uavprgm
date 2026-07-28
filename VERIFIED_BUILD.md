@@ -1,4 +1,4 @@
-# Verified builds (Solana Explorer)
+﻿# Verified builds (Solana Explorer)
 
 Explorer **icon / name** come from on-chain [Program Metadata](https://github.com/solana-program/program-metadata) (`security.json` → `write security`). That is separate from **Verified Build**.
 
@@ -6,7 +6,7 @@ Explorer **icon / name** come from on-chain [Program Metadata](https://github.co
 
 ```bash
 # from WSL
-bash programs/scripts/upload-metadata.sh mainnet-beta Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV
+bash programs/scripts/upload-metadata.sh mainnet-beta ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV
 ```
 
 `programs/metadata/security.json` → `logo` must be a **square** HTTPS PNG (we use `uav-program-icon.png`).
@@ -32,16 +32,16 @@ solana-verify build
 # upload verification PDA (upgrade authority signs)
 solana-verify verify-from-repo \
   -um \
-  --program-id Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV \
+  --program-id ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV \
   https://github.com/uavdotfun/uav-fun-program \
   --library-name uav_fun \
   --mount-path programs
 
 # queue OtterSec remote job
 solana-verify remote submit-job \
-  --program-id Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV \
+  --program-id ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV \
   --uploader HeKgJZR7eqW3FoX3AWJ15am7D7cMEDzwav19eNFAS7my
 ```
 
 Status: https://verify.osec.io/  
-Explorer page: https://explorer.solana.com/address/Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV/verified-build
+Explorer page: https://explorer.solana.com/address/ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV/verified-build

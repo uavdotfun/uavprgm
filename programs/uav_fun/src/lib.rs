@@ -1,4 +1,4 @@
-use anchor_lang::prelude::*;
+﻿use anchor_lang::prelude::*;
 
 pub mod errors;
 pub mod instructions;
@@ -8,7 +8,7 @@ pub mod state;
 
 use instructions::*;
 
-declare_id!("Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV");
+declare_id!("aQgXXTEEx9NQ6NogMVypgag68pRcKB52QYUdsnHAUaV");
 
 #[cfg(not(feature = "no-entrypoint"))]
 use solana_security_txt::security_txt;
