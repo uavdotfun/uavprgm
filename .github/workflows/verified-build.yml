@@ -1,6 +1,6 @@
-# Solana verified build (OtterSec / Explorer "Verified Build")
-# Docs: https://github.com/solana-foundation/solana-verifiable-build
-#       https://solana.com/docs/programs/verified-builds
+# Deterministic build + optional on-chain verify (OtterSec / Explorer)
+# https://github.com/solana-foundation/solana-verifiable-build
+# https://solana.com/docs/programs/verified-builds
 name: verified-build
 
 on:
@@ -17,6 +17,7 @@ on:
 env:
   PROGRAM_ID: Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV
   LIBRARY_NAME: uav_fun
+  CARGO_TERM_COLOR: always
 
 jobs:
   build:
@@ -25,23 +26,25 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Solana Verify CLI
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install solana-verify
         run: |
-          curl -sSf https://raw.githubusercontent.com/solana-foundation/solana-verifiable-build/master/verifier-cli-install.sh | sh
-          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
-          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
-          # fallback if installer puts binary in cargo
-          cargo install solana-verify --locked || true
-          which solana-verify || ls -la ~/.cargo/bin/solana-verify
+          cargo install solana-verify --locked --force
+          echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
+          solana-verify --version
 
       - name: Deterministic build (Docker)
-        run: |
-          solana-verify build --library-name ${{ env.LIBRARY_NAME }}
+        run: solana-verify build --library-name "${{ env.LIBRARY_NAME }}"
 
       - name: Hash artifact
+        id: hash
         run: |
-          solana-verify get-executable-hash target/deploy/${{ env.LIBRARY_NAME }}.so || \
-          sha256sum target/deploy/${{ env.LIBRARY_NAME }}.so
+          HASH=$(solana-verify get-executable-hash "target/deploy/${{ env.LIBRARY_NAME }}.so")
+          echo "executable_hash=$HASH" >> "$GITHUB_OUTPUT"
+          echo "Executable hash: $HASH"
+          solana-verify get-program-hash -um "${{ env.PROGRAM_ID }}" || true
 
       - name: Upload .so
         uses: actions/upload-artifact@v4
@@ -49,3 +52,31 @@ jobs:
           name: uav-fun-verified-so
           path: target/deploy/${{ env.LIBRARY_NAME }}.so
           if-no-files-found: error
+
+      # Optional: set repo secret SOLANA_KEYPAIR to upgrade-authority JSON (array of bytes)
+      # and HELIUS_RPC (or SOLANA_RPC) to upload verification PDA + OtterSec job.
+      - name: Upload verification PDA + remote job
+        if: ${{ secrets.SOLANA_KEYPAIR != '' }}
+        env:
+          SOLANA_KEYPAIR: ${{ secrets.SOLANA_KEYPAIR }}
+          SOLANA_RPC: ${{ secrets.SOLANA_RPC }}
+        run: |
+          set -euo pipefail
+          RPC="${SOLANA_RPC:-https://api.mainnet-beta.solana.com}"
+          echo "$SOLANA_KEYPAIR" > /tmp/authority.json
+          chmod 600 /tmp/authority.json
+          UPLOADER=$(solana-keygen pubkey /tmp/authority.json)
+          echo "uploader=$UPLOADER"
+          # Non-interactive: pipe yes to upload PDA
+          printf 'y\n' | solana-verify verify-from-repo \
+            --url "$RPC" \
+            --program-id "${{ env.PROGRAM_ID }}" \
+            --library-name "${{ env.LIBRARY_NAME }}" \
+            --mount-path programs \
+            --keypair /tmp/authority.json \
+            "https://github.com/${{ github.repository }}" \
+            --commit-hash "${{ github.sha }}"
+          solana-verify remote submit-job \
+            --program-id "${{ env.PROGRAM_ID }}" \
+            --uploader "$UPLOADER"
+          rm -f /tmp/authority.json
