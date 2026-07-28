@@ -1,0 +1,51 @@
+# Solana verified build (OtterSec / Explorer "Verified Build")
+# Docs: https://github.com/solana-foundation/solana-verifiable-build
+#       https://solana.com/docs/programs/verified-builds
+name: verified-build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'programs/**'
+      - 'Anchor.toml'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - '.github/workflows/verified-build.yml'
+
+env:
+  PROGRAM_ID: Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV
+  LIBRARY_NAME: uav_fun
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Solana Verify CLI
+        run: |
+          curl -sSf https://raw.githubusercontent.com/solana-foundation/solana-verifiable-build/master/verifier-cli-install.sh | sh
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+          echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+          # fallback if installer puts binary in cargo
+          cargo install solana-verify --locked || true
+          which solana-verify || ls -la ~/.cargo/bin/solana-verify
+
+      - name: Deterministic build (Docker)
+        run: |
+          solana-verify build --library-name ${{ env.LIBRARY_NAME }}
+
+      - name: Hash artifact
+        run: |
+          solana-verify get-executable-hash target/deploy/${{ env.LIBRARY_NAME }}.so || \
+          sha256sum target/deploy/${{ env.LIBRARY_NAME }}.so
+
+      - name: Upload .so
+        uses: actions/upload-artifact@v4
+        with:
+          name: uav-fun-verified-so
+          path: target/deploy/${{ env.LIBRARY_NAME }}.so
+          if-no-files-found: error
