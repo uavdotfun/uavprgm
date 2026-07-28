@@ -15,7 +15,7 @@ on:
       - '.github/workflows/verified-build.yml'
 
 env:
-  PROGRAM_ID: aQgXXTEEx9NQ6NogMVypgag68pRcKB52QYUdsnHAUaV
+  PROGRAM_ID: v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV
   LIBRARY_NAME: uav_fun
   CARGO_TERM_COLOR: always
 

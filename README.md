@@ -2,13 +2,13 @@
 
 On-chain Solana Anchor program for [uav.fun](https://uav.fun) — UAV partnership vaults, claims, partnership NFTs (pNFT), and exits.
 
-**Program ID (mainnet):** `ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV`
+**Program ID (mainnet):** `v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV`
 
 | Link | URL |
 |------|-----|
 | dApp | https://dapp.uav.fun |
 | Explorer (custom) | https://explorer.uav.fun |
-| Solana Explorer | https://explorer.solana.com/address/ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV |
+| Solana Explorer | https://explorer.solana.com/address/v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV |
 | Verified builds | https://solana.com/docs/programs/verified-builds |
 
 ## Layout
@@ -40,7 +40,7 @@ See [VERIFIED_BUILD.md](./VERIFIED_BUILD.md).
 cargo install solana-verify --locked
 solana-verify build
 solana-verify verify-from-repo -um \
-  --program-id ZW6Qisg1JWhNtfkQwGS5hyFLsqNofGKWVHpU6HNuuaV \
+  --program-id v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV \
   https://github.com/uavdotfun/uavprgm \
   --library-name uav_fun \
   --mount-path programs
