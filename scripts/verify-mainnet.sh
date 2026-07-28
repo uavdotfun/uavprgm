@@ -2,7 +2,7 @@
 # Local verified-build + Explorer approval (requires Docker Desktop / Docker Engine)
 # Docs: https://github.com/solana-foundation/solana-verifiable-build
 set -euo pipefail
-PROGRAM_ID="${1:-Asd35gGYhH5Zr2d9xVxeLCmtdk5wE36b3rfQX8ysUAV}"
+PROGRAM_ID="${1:-v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV}"
 REPO_URL="${2:-https://github.com/uavdotfun/uavprgm}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 APP_ENV="/mnt/c/Users/alika/OneDrive/Masaüstü/uavdapp/app/server/.env"
@@ -31,7 +31,8 @@ solana-verify get-program-hash --url "$RPC" "$PROGRAM_ID" || true
 
 echo "== deterministic build =="
 cd "$ROOT"
-solana-verify build --library-name uav_fun
+solana-verify build --library-name uav_fun \
+  --base-image solanafoundation/solana-verifiable-build:3.1.14
 LOCAL_HASH="$(solana-verify get-executable-hash target/deploy/uav_fun.so)"
 echo "local_hash=$LOCAL_HASH"
 
@@ -46,11 +47,11 @@ fi
 
 echo "== verify-from-repo (upload PDA) =="
 COMMIT="$(git -C "$ROOT" rev-parse HEAD 2>/dev/null || curl -fsSL https://api.github.com/repos/uavdotfun/uavprgm/commits/main | python3 -c 'import sys,json;print(json.load(sys.stdin)["sha"])')"
+# Workspace root = repo root (Cargo.lock). Do not set --mount-path programs.
 printf 'y\n' | solana-verify verify-from-repo \
   --url "$RPC" \
   --program-id "$PROGRAM_ID" \
   --library-name uav_fun \
-  --mount-path programs \
   --keypair "$KP" \
   --commit-hash "$COMMIT" \
   "$REPO_URL"

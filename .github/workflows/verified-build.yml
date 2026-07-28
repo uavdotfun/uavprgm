@@ -74,11 +74,11 @@ jobs:
           chmod 600 /tmp/authority.json
           UPLOADER=$(solana-keygen pubkey /tmp/authority.json)
           echo "uploader=$UPLOADER"
+          # Workspace root = repo root (Cargo.lock burada). --mount-path programs YANLIS.
           printf 'y\n' | solana-verify verify-from-repo \
             --url "$RPC" \
             --program-id "${{ env.PROGRAM_ID }}" \
             --library-name "${{ env.LIBRARY_NAME }}" \
-            --mount-path programs \
             --keypair /tmp/authority.json \
             --commit-hash "${{ github.sha }}" \
             "https://github.com/${{ github.repository }}"
