@@ -36,7 +36,10 @@ jobs:
           solana-verify --version
 
       - name: Deterministic build (Docker)
-        run: solana-verify build --library-name "${{ env.LIBRARY_NAME }}"
+        run: |
+          solana-verify build \
+            --library-name "${{ env.LIBRARY_NAME }}" \
+            --base-image solanafoundation/solana-verifiable-build:3.1.14
 
       - name: Hash artifact
         id: hash
