@@ -17,10 +17,10 @@ pub struct CreateAuction<'info> {
     pub seller: Signer<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump, constraint = !protocol.paused @ UavError::Paused)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()], bump = uav.bump)]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         seeds = [b"nft_cfg", uav.key().as_ref()],
@@ -28,7 +28,7 @@ pub struct CreateAuction<'info> {
         has_one = uav,
         constraint = nft_config.marketplace_enabled @ UavError::MarketplaceDisabled
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: escrow owner
     #[account(seeds = [b"nft_auth", uav.key().as_ref()], bump = nft_config.authority_bump)]
@@ -45,7 +45,7 @@ pub struct CreateAuction<'info> {
         constraint = !partnership_nft.locked_by_admin @ UavError::NftLocked,
         constraint = !partnership_nft.listed @ UavError::NftListed
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     #[account(
         init,
@@ -167,17 +167,17 @@ pub struct PlaceBid<'info> {
     pub previous_bidder: UncheckedAccount<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump, constraint = !protocol.paused @ UavError::Paused)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()], bump = uav.bump)]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         seeds = [b"nft_cfg", uav.key().as_ref()],
         bump = nft_config.bump,
         constraint = nft_config.marketplace_enabled @ UavError::MarketplaceDisabled
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: mint
     pub nft_mint: UncheckedAccount<'info>,
@@ -272,13 +272,13 @@ pub struct SettleAuction<'info> {
     pub winner: UncheckedAccount<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump, constraint = !protocol.paused @ UavError::Paused)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(mut, seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()], bump = uav.bump)]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(seeds = [b"nft_cfg", uav.key().as_ref()], bump = nft_config.bump, has_one = uav)]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: nft auth
     #[account(seeds = [b"nft_auth", uav.key().as_ref()], bump = nft_config.authority_bump)]
@@ -297,7 +297,7 @@ pub struct SettleAuction<'info> {
         bump = partnership_nft.bump,
         constraint = partnership_nft.listed @ UavError::InvalidAuction
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     #[account(
         mut,
@@ -517,13 +517,13 @@ pub struct CancelAuction<'info> {
     pub seller: Signer<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump, constraint = !protocol.paused @ UavError::Paused)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()], bump = uav.bump)]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(seeds = [b"nft_cfg", uav.key().as_ref()], bump = nft_config.bump, has_one = uav)]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: nft auth
     #[account(seeds = [b"nft_auth", uav.key().as_ref()], bump = nft_config.authority_bump)]
@@ -538,7 +538,7 @@ pub struct CancelAuction<'info> {
         bump = partnership_nft.bump,
         constraint = partnership_nft.owner == seller.key() @ UavError::Unauthorized
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     #[account(
         mut,

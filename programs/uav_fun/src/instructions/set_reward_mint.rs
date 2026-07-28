@@ -14,7 +14,7 @@ pub struct SetRewardMint<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     pub mint: Account<'info, Mint>,
 
@@ -25,7 +25,7 @@ pub struct SetRewardMint<'info> {
         seeds = [b"rewards", protocol.key().as_ref()],
         bump
     )]
-    pub reward_config: Account<'info, RewardConfig>,
+    pub reward_config: Box<Account<'info, RewardConfig>>,
 
     /// CHECK: PDA that owns the token vault ATA
     #[account(

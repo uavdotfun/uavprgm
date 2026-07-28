@@ -12,14 +12,14 @@ pub struct ResolveForceExit<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: vault
     #[account(
@@ -44,7 +44,7 @@ pub struct ResolveForceExit<'info> {
         bump = partnership.bump,
         constraint = partnership.status == PartnershipStatus::PendingExit @ UavError::InvalidExitState
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 }
 
 pub fn handler(ctx: Context<ResolveForceExit>, _partnership_index: u64, accept: bool, offer_lamports: u64) -> Result<()> {

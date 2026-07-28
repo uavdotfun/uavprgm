@@ -8,13 +8,13 @@ pub struct RequestForceExit<'info> {
     pub partner: Signer<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         mut,
@@ -28,7 +28,7 @@ pub struct RequestForceExit<'info> {
         constraint = partnership.owner == partner.key() @ UavError::Unauthorized,
         constraint = partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: optional WalletGate PDA — empty = allowed
     #[account(

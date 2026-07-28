@@ -13,14 +13,14 @@ pub struct InstantSell<'info> {
         bump = protocol.bump,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: vault
     #[account(
@@ -42,7 +42,7 @@ pub struct InstantSell<'info> {
         constraint = partnership.owner == seller.key() @ UavError::Unauthorized,
         constraint = partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: optional WalletGate PDA — empty = allowed
     #[account(

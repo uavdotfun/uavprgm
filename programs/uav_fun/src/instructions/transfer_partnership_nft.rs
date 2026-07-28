@@ -28,21 +28,21 @@ pub struct TransferPartnershipNft<'info> {
         bump = protocol.bump,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         seeds = [b"nft_cfg", uav.key().as_ref()],
         bump = nft_config.bump,
         has_one = uav
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: nft auth
     #[account(
@@ -60,7 +60,7 @@ pub struct TransferPartnershipNft<'info> {
         bump = partnership_nft.bump,
         constraint = partnership_nft.owner == seller.key() @ UavError::Unauthorized
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     #[account(
         mut,
@@ -69,7 +69,7 @@ pub struct TransferPartnershipNft<'info> {
         constraint = from_partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive,
         constraint = from_partnership.nft_mint == nft_mint.key() @ UavError::NftMismatch
     )]
-    pub from_partnership: Account<'info, Partnership>,
+    pub from_partnership: Box<Account<'info, Partnership>>,
 
     #[account(
         init_if_needed,
@@ -78,7 +78,7 @@ pub struct TransferPartnershipNft<'info> {
         seeds = [b"partnership", uav.key().as_ref(), buyer.key().as_ref()],
         bump
     )]
-    pub to_partnership: Account<'info, Partnership>,
+    pub to_partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: from ATA
     #[account(mut)]

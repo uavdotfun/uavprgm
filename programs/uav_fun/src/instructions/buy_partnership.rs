@@ -17,7 +17,7 @@ pub struct BuyPartnership<'info> {
         bump = protocol.bump,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
@@ -26,7 +26,7 @@ pub struct BuyPartnership<'info> {
         constraint = uav.active @ UavError::UavUnavailable,
         constraint = uav.slots_sold < uav.max_slots @ UavError::UavUnavailable
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: vault PDA receives SOL
     #[account(
@@ -44,7 +44,7 @@ pub struct BuyPartnership<'info> {
         seeds = [b"pidx", uav.key().as_ref(), buyer.key().as_ref()],
         bump
     )]
-    pub partner_index: Account<'info, PartnerIndex>,
+    pub partner_index: Box<Account<'info, PartnerIndex>>,
 
     /// Fresh partnership for this purchase (never reuses an existing active one).
     #[account(
@@ -59,7 +59,7 @@ pub struct BuyPartnership<'info> {
         ],
         bump
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: optional WalletGate PDA — empty = allowed
     #[account(

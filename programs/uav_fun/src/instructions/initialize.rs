@@ -15,7 +15,7 @@ pub struct Initialize<'info> {
         seeds = [b"protocol"],
         bump
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     pub system_program: Program<'info, System>,
 }

@@ -11,14 +11,14 @@ pub struct DistributeSplit<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: vault
     #[account(

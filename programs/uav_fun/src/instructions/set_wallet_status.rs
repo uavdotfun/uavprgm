@@ -12,7 +12,7 @@ pub struct SetWalletStatus<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     /// CHECK: target wallet being gated
     pub wallet: UncheckedAccount<'info>,
@@ -24,7 +24,7 @@ pub struct SetWalletStatus<'info> {
         seeds = [b"wallet", protocol.key().as_ref(), wallet.key().as_ref()],
         bump
     )]
-    pub wallet_gate: Account<'info, WalletGate>,
+    pub wallet_gate: Box<Account<'info, WalletGate>>,
 
     pub system_program: Program<'info, System>,
 }

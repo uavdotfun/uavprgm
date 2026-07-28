@@ -6,7 +6,7 @@ Explorer **icon / name** come from on-chain [Program Metadata](https://github.co
 
 ```bash
 # from WSL
-bash programs/scripts/upload-metadata.sh mainnet-beta v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV
+bash programs/scripts/upload-metadata.sh mainnet-beta XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV
 ```
 
 `programs/metadata/security.json` → `logo` must be a **square** HTTPS PNG (we use `uav-program-icon.png`).
@@ -32,16 +32,16 @@ solana-verify build
 # upload verification PDA (upgrade authority signs)
 solana-verify verify-from-repo \
   -um \
-  --program-id v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV \
+  --program-id XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV \
   https://github.com/uavdotfun/uav-fun-program \
   --library-name uav_fun \
   --mount-path programs
 
 # queue OtterSec remote job
 solana-verify remote submit-job \
-  --program-id v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV \
+  --program-id XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV \
   --uploader HeKgJZR7eqW3FoX3AWJ15am7D7cMEDzwav19eNFAS7my
 ```
 
 Status: https://verify.osec.io/  
-Explorer page: https://explorer.solana.com/address/v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV/verified-build
+Explorer page: https://explorer.solana.com/address/XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV/verified-build

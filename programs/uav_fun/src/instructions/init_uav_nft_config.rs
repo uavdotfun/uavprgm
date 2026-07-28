@@ -26,7 +26,7 @@ pub struct InitUavNftConfig<'info> {
         has_one = authority @ UavError::Unauthorized,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
@@ -34,7 +34,7 @@ pub struct InitUavNftConfig<'info> {
         bump = uav.bump,
         has_one = protocol
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         init,
@@ -43,7 +43,7 @@ pub struct InitUavNftConfig<'info> {
         seeds = [b"nft_cfg", uav.key().as_ref()],
         bump
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: PDA mint/freeze authority
     #[account(

@@ -12,7 +12,7 @@ pub struct SetHolderPolicy<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         init_if_needed,
@@ -21,7 +21,7 @@ pub struct SetHolderPolicy<'info> {
         seeds = [b"holder", protocol.key().as_ref()],
         bump
     )]
-    pub holder_policy: Account<'info, HolderPolicy>,
+    pub holder_policy: Box<Account<'info, HolderPolicy>>,
 
     pub system_program: Program<'info, System>,
 }

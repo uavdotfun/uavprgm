@@ -18,7 +18,7 @@ pub struct ClaimRewards<'info> {
         bump = protocol.bump,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
@@ -26,7 +26,7 @@ pub struct ClaimRewards<'info> {
         bump = uav.bump,
         constraint = uav.claim_open @ UavError::ClaimClosed
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: SOL vault PDA
     #[account(
@@ -48,7 +48,7 @@ pub struct ClaimRewards<'info> {
         constraint = partnership.owner == partner.key() @ UavError::Unauthorized,
         constraint = partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: optional WalletGate PDA — empty = allowed
     #[account(

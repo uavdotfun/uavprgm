@@ -3,11 +3,6 @@ members = ["programs/uav_fun"]
 exclude = ["programs/uav_assets", "programs/uav_core"]
 resolver = "2"
 
-# Newer verify images ship Cargo that can parse edition2024 crates (indexmap etc.)
-# https://github.com/solana-foundation/solana-verifiable-build
-[workspace.metadata.cli]
-solana = "3.1.14"
-
 [profile.release]
 overflow-checks = true
 lto = "fat"

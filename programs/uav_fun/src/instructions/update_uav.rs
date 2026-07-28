@@ -11,7 +11,7 @@ pub struct UpdateUav<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
@@ -19,7 +19,7 @@ pub struct UpdateUav<'info> {
         bump = uav.bump,
         has_one = protocol
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 }
 
 pub fn handler(

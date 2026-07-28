@@ -13,13 +13,13 @@ pub struct RecordCertificate<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: certificate owner wallet
     pub owner: UncheckedAccount<'info>,
@@ -34,7 +34,7 @@ pub struct RecordCertificate<'info> {
         bump = partnership.bump,
         constraint = partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     #[account(
         init,

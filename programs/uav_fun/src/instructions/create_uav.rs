@@ -16,7 +16,7 @@ pub struct CreateUav<'info> {
         has_one = authority @ UavError::Unauthorized,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         init,
@@ -25,7 +25,7 @@ pub struct CreateUav<'info> {
         seeds = [b"uav", protocol.key().as_ref(), uav_id.as_bytes()],
         bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: SOL vault PDA — created below
     #[account(

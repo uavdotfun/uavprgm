@@ -12,7 +12,7 @@ pub struct TransferAuthority<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     /// CHECK: new treasury / admin authority
     pub new_authority: UncheckedAccount<'info>,

@@ -18,13 +18,13 @@ pub struct ReclaimPartnershipNft<'info> {
     pub owner: Signer<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump, constraint = !protocol.paused @ UavError::Paused)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()], bump = uav.bump)]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(seeds = [b"nft_cfg", uav.key().as_ref()], bump = nft_config.bump, has_one = uav)]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: nft auth (pool escrow owner)
     #[account(seeds = [b"nft_auth", uav.key().as_ref()], bump = nft_config.authority_bump)]
@@ -43,7 +43,7 @@ pub struct ReclaimPartnershipNft<'info> {
         constraint = (partnership.status == PartnershipStatus::Active
             || partnership.status == PartnershipStatus::PendingExit) @ UavError::PartnershipNotActive
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: mint
     pub nft_mint: UncheckedAccount<'info>,
@@ -57,7 +57,7 @@ pub struct ReclaimPartnershipNft<'info> {
         constraint = !partnership_nft.locked_by_admin @ UavError::NftLocked,
         constraint = !partnership_nft.listed @ UavError::NftListed
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     /// CHECK: owner ATA
     #[account(mut)]
@@ -170,10 +170,10 @@ pub struct AssignPooledNft<'info> {
     pub partner: UncheckedAccount<'info>,
 
     #[account(seeds = [b"protocol"], bump = protocol.bump, constraint = !protocol.paused @ UavError::Paused)]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()], bump = uav.bump)]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         seeds = [b"nft_cfg", uav.key().as_ref()],
@@ -181,7 +181,7 @@ pub struct AssignPooledNft<'info> {
         has_one = uav,
         constraint = nft_config.minting_enabled @ UavError::NftMintingDisabled
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: nft auth
     #[account(seeds = [b"nft_auth", uav.key().as_ref()], bump = nft_config.authority_bump)]
@@ -200,7 +200,7 @@ pub struct AssignPooledNft<'info> {
         constraint = partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive,
         constraint = partnership.nft_mint == Pubkey::default() @ UavError::NftAlreadyMinted
     )]
-    pub partnership: Account<'info, Partnership>,
+    pub partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: mint
     pub nft_mint: UncheckedAccount<'info>,
@@ -213,7 +213,7 @@ pub struct AssignPooledNft<'info> {
         constraint = partnership_nft.listed @ UavError::InvalidListing,
         constraint = partnership_nft.owner == nft_authority.key() @ UavError::Unauthorized
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     /// CHECK: escrow ATA
     #[account(mut)]

@@ -11,7 +11,7 @@ pub struct SetNftPolicy<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
@@ -19,7 +19,7 @@ pub struct SetNftPolicy<'info> {
         bump = uav.bump,
         has_one = protocol
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         mut,
@@ -27,7 +27,7 @@ pub struct SetNftPolicy<'info> {
         bump = nft_config.bump,
         has_one = uav
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 }
 
 pub fn handler(
@@ -79,14 +79,14 @@ pub struct MigrateNftConfig<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump,
         has_one = protocol
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: may be legacy size; grown + zero-padded in handler
     #[account(

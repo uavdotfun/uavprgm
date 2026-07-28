@@ -5,13 +5,13 @@ resolution = true
 skip-lint = false
 
 [programs.localnet]
-uav_fun = "v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV"
+uav_fun = "XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV"
 
 [programs.devnet]
-uav_fun = "v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV"
+uav_fun = "XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV"
 
 [programs.mainnet]
-uav_fun = "v9DVwqdCRrVt9xCcj5iVuJP4xzNM7ZjbbHatvy2QuAV"
+uav_fun = "XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV"
 
 [registry]
 url = "https://api.apr.dev"

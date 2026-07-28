@@ -29,13 +29,13 @@ pub struct AdminTransferNft<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         seeds = [b"nft_cfg", uav.key().as_ref()],
@@ -43,7 +43,7 @@ pub struct AdminTransferNft<'info> {
         has_one = uav,
         constraint = nft_config.admin_can_transfer @ UavError::Unauthorized
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: mint/freeze authority
     #[account(
@@ -63,7 +63,7 @@ pub struct AdminTransferNft<'info> {
         constraint = partnership_nft.owner == current_owner.key() @ UavError::Unauthorized,
         constraint = !partnership_nft.listed @ UavError::NftListed
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     /// CHECK: source ATA
     #[account(mut)]
@@ -228,14 +228,14 @@ pub struct AdminReassignPartnership<'info> {
         has_one = authority @ UavError::Unauthorized,
         constraint = !protocol.paused @ UavError::Paused
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         mut,
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     #[account(
         seeds = [b"nft_cfg", uav.key().as_ref()],
@@ -243,7 +243,7 @@ pub struct AdminReassignPartnership<'info> {
         has_one = uav,
         constraint = nft_config.admin_can_transfer @ UavError::Unauthorized
     )]
-    pub nft_config: Account<'info, UavNftConfig>,
+    pub nft_config: Box<Account<'info, UavNftConfig>>,
 
     /// CHECK: nft auth
     #[account(
@@ -262,7 +262,7 @@ pub struct AdminReassignPartnership<'info> {
         constraint = partnership_nft.owner == current_owner.key() @ UavError::Unauthorized,
         constraint = !partnership_nft.listed @ UavError::NftListed
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 
     #[account(
         mut,
@@ -271,7 +271,7 @@ pub struct AdminReassignPartnership<'info> {
         constraint = from_partnership.status == PartnershipStatus::Active @ UavError::PartnershipNotActive,
         constraint = from_partnership.nft_mint == nft_mint.key() @ UavError::NftMismatch
     )]
-    pub from_partnership: Account<'info, Partnership>,
+    pub from_partnership: Box<Account<'info, Partnership>>,
 
     #[account(
         init_if_needed,
@@ -280,7 +280,7 @@ pub struct AdminReassignPartnership<'info> {
         seeds = [b"partnership", uav.key().as_ref(), new_owner.key().as_ref()],
         bump
     )]
-    pub to_partnership: Account<'info, Partnership>,
+    pub to_partnership: Box<Account<'info, Partnership>>,
 
     /// CHECK: from ATA
     #[account(mut)]
@@ -453,13 +453,13 @@ pub struct AdminLockNft<'info> {
         bump = protocol.bump,
         has_one = authority @ UavError::Unauthorized
     )]
-    pub protocol: Account<'info, Protocol>,
+    pub protocol: Box<Account<'info, Protocol>>,
 
     #[account(
         seeds = [b"uav", protocol.key().as_ref(), uav.uav_id.as_bytes()],
         bump = uav.bump
     )]
-    pub uav: Account<'info, UavAccount>,
+    pub uav: Box<Account<'info, UavAccount>>,
 
     /// CHECK: mint
     pub nft_mint: UncheckedAccount<'info>,
@@ -470,7 +470,7 @@ pub struct AdminLockNft<'info> {
         bump = partnership_nft.bump,
         constraint = partnership_nft.uav == uav.key() @ UavError::NftMismatch
     )]
-    pub partnership_nft: Account<'info, PartnershipNft>,
+    pub partnership_nft: Box<Account<'info, PartnershipNft>>,
 }
 
 pub fn handler_lock(ctx: Context<AdminLockNft>, locked: bool) -> Result<()> {
