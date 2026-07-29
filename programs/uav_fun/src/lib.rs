@@ -8,7 +8,7 @@ pub mod state;
 
 use instructions::*;
 
-declare_id!("XCuBWh1pG1vMDL8p5iyAVG6raevtbfJ1RrjTipKyuAV");
+declare_id!("8B1ErpJ5h4PakrQ5N7fb7yJZ3NkmDkaaL7G42cAguAv");
 
 #[cfg(not(feature = "no-entrypoint"))]
 use solana_security_txt::security_txt;
