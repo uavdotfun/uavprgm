@@ -1,329 +1,25 @@
-﻿{
+{
   "address": "8B1ErpJ5h4PakrQ5N7fb7yJZ3NkmDkaaL7G42cAguAv",
   "metadata": {
     "name": "uav_fun",
     "version": "0.1.0",
     "spec": "0.1.0",
-    "description": "uav.fun partnership protocol"
+    "description": "uav.fun on-chain partnership & economy program"
   },
+  "docs": [
+    "uav.fun on-chain protocol",
+    "",
+    "One program for the whole platform. Each UAV is a PDA account under this program.",
+    "Authority (treasury / admin multisig) configures UAVs, claim windows, NFT policy,",
+    "split routes. Users buy partnerships, hold partnership NFTs, claim only when the",
+    "program says claim is open — backend policy is enforced on-chain."
+  ],
   "instructions": [
     {
-      "name": "initialize",
-      "discriminator": [
-        175,
-        175,
-        109,
-        31,
-        13,
-        152,
-        155,
-        237
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "create_uav",
-      "discriminator": [
-        120,
-        162,
-        81,
-        26,
-        219,
-        246,
-        130,
-        88
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "update_uav",
-      "discriminator": [
-        33,
-        13,
-        231,
-        144,
-        172,
-        254,
-        22,
-        146
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "buy_partnership",
-      "discriminator": [
-        198,
-        164,
-        42,
-        116,
-        235,
-        168,
-        204,
-        133
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "claim_rewards",
-      "discriminator": [
-        4,
-        144,
-        132,
-        71,
-        116,
-        23,
-        151,
-        80
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "instant_sell",
-      "discriminator": [
-        45,
-        174,
-        93,
-        204,
-        210,
-        186,
-        239,
-        229
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "request_force_exit",
-      "discriminator": [
-        81,
-        188,
-        35,
-        40,
-        211,
-        128,
-        8,
-        60
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "resolve_force_exit",
-      "discriminator": [
-        161,
-        221,
-        198,
-        121,
-        174,
-        58,
-        92,
-        25
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "distribute_split",
-      "discriminator": [
-        98,
-        16,
-        104,
-        210,
-        106,
-        53,
-        245,
-        23
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "record_certificate",
-      "discriminator": [
-        175,
-        9,
-        205,
-        132,
-        83,
-        119,
-        188,
-        220
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "set_paused",
-      "discriminator": [
-        91,
-        60,
-        125,
-        192,
-        176,
-        225,
-        166,
-        218
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "set_reward_mint",
-      "discriminator": [
-        163,
-        98,
-        152,
-        110,
-        111,
-        9,
-        56,
-        94
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "transfer_authority",
-      "discriminator": [
-        48,
-        169,
-        76,
-        72,
-        229,
-        180,
-        55,
-        161
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "set_wallet_status",
-      "discriminator": [
-        96,
-        4,
-        217,
-        204,
-        241,
-        134,
-        42,
-        65
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "set_uav_daily_rewards",
-      "discriminator": [
-        62,
-        103,
-        28,
-        88,
-        133,
-        215,
-        213,
-        237
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "init_uav_nft_config",
-      "discriminator": [
-        112,
-        31,
-        46,
-        20,
-        166,
-        165,
-        192,
-        15
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "set_nft_policy",
-      "discriminator": [
-        131,
-        30,
-        11,
-        162,
-        212,
-        137,
-        53,
-        62
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "migrate_nft_config",
-      "discriminator": [
-        232,
-        154,
-        216,
-        216,
-        39,
-        172,
-        206,
-        22
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "mint_partnership_nft",
-      "discriminator": [
-        238,
-        7,
-        41,
-        251,
-        56,
-        8,
-        165,
-        120
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "set_holder_policy",
-      "discriminator": [
-        79,
-        44,
-        210,
-        209,
-        74,
-        215,
-        124,
-        92
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
-      "name": "reclaim_partnership_nft",
-      "discriminator": [
-        92,
-        95,
-        14,
-        244,
-        183,
-        77,
-        194,
-        71
-      ],
-      "accounts": [],
-      "args": []
-    },
-    {
       "name": "assign_pooled_nft",
+      "docs": [
+        "Assign a pooled NFT to an active partner (reuse instead of minting new)."
+      ],
       "discriminator": [
         213,
         130,
@@ -334,12 +30,6177 @@
         210,
         110
       ],
-      "accounts": [],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "partner"
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          },
+          "relations": [
+            "nft_config"
+          ]
+        },
+        {
+          "name": "nft_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  99,
+                  102,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "partner"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_mint"
+        },
+        {
+          "name": "partnership_nft",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "escrow_ata",
+          "writable": true
+        },
+        {
+          "name": "partner_ata",
+          "writable": true
+        },
+        {
+          "name": "metadata",
+          "writable": true
+        },
+        {
+          "name": "master_edition",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_record",
+          "writable": true
+        },
+        {
+          "name": "partner_token_record",
+          "writable": true
+        },
+        {
+          "name": "sysvar_instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "buy_partnership",
+      "docs": [
+        "Buy one partnership: SOL → vault. Each buy creates a new indexed partnership (same wallet OK)."
+      ],
+      "discriminator": [
+        198,
+        164,
+        42,
+        116,
+        235,
+        168,
+        204,
+        133
+      ],
+      "accounts": [
+        {
+          "name": "buyer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partner_index",
+          "docs": [
+            "Allocates the next partnership index for this wallet on this UAV."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  105,
+                  100,
+                  120
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "docs": [
+            "Fresh partnership for this purchase (never reuses an existing active one)."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "buyer"
+              }
+            ]
+          }
+        },
+        {
+          "name": "holder_policy",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  108,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              }
+            ]
+          }
+        },
+        {
+          "name": "buyer_uav_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "slots",
+          "type": "u8"
+        },
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "claim_rewards",
+      "docs": [
+        "Claim accrued rewards from vault / reward vault when claim_open."
+      ],
+      "discriminator": [
+        4,
+        144,
+        132,
+        71,
+        116,
+        23,
+        151,
+        80
+      ],
+      "accounts": [
+        {
+          "name": "partner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "partner"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "partner"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_rates",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  116,
+                  101,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        },
+        {
+          "name": "sol_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "uav_amount",
+          "type": "u64"
+        },
+        {
+          "name": "note",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "claim_stake_rewards",
+      "docs": [
+        "User: claim accrued rewards from tier reward vault ($UAV and/or SOL)."
+      ],
+      "discriminator": [
+        107,
+        91,
+        233,
+        196,
+        211,
+        47,
+        218,
+        21
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "tier",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  116,
+                  105,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "tier.tier_id",
+                "account": "StakeTier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  112,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              },
+              {
+                "kind": "arg",
+                "path": "stake_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "reward_uav_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "reward_vault"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "staker_ata",
+          "writable": true
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "stake_index",
+          "type": "u64"
+        },
+        {
+          "name": "sol_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "uav_amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "create_stake_tier",
+      "docs": [
+        "Admin: create a $UAV stake tier + stake vault ATA + reward vault (SOL + $UAV ATA)."
+      ],
+      "discriminator": [
+        117,
+        107,
+        159,
+        12,
+        128,
+        75,
+        168,
+        174
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "tier",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  116,
+                  105,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "arg",
+                "path": "tier_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "stake_vault_authority"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "reward_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_uav_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "reward_vault"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "tier_id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "linked_uav_id",
+          "type": "string"
+        },
+        {
+          "name": "lock_secs",
+          "type": "u32"
+        },
+        {
+          "name": "max_total",
+          "type": "u64"
+        },
+        {
+          "name": "min_stake",
+          "type": "u64"
+        },
+        {
+          "name": "max_stake_per_position",
+          "type": "u64"
+        },
+        {
+          "name": "daily_uav_per_m",
+          "type": "u64"
+        },
+        {
+          "name": "daily_sol_per_m",
+          "type": "u64"
+        },
+        {
+          "name": "early_unstake_allowed",
+          "type": "bool"
+        },
+        {
+          "name": "penalty_until_secs",
+          "type": {
+            "array": [
+              "u32",
+              4
+            ]
+          }
+        },
+        {
+          "name": "penalty_bps",
+          "type": {
+            "array": [
+              "u16",
+              4
+            ]
+          }
+        },
+        {
+          "name": "penalty_band_count",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "create_uav",
+      "docs": [
+        "Register a new UAV mission (PDA). Creates vault + optional NFT collection mint."
+      ],
+      "discriminator": [
+        120,
+        162,
+        81,
+        26,
+        219,
+        246,
+        130,
+        88
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "arg",
+                "path": "uav_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "uav_id",
+          "type": "string"
+        },
+        {
+          "name": "name",
+          "type": "string"
+        },
+        {
+          "name": "price_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "max_slots",
+          "type": "u16"
+        },
+        {
+          "name": "metadata_uri",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "distribute_split",
+      "docs": [
+        "Admin distributes vault SOL to split recipients (configured off-chain / stored %)."
+      ],
+      "discriminator": [
+        98,
+        16,
+        104,
+        210,
+        106,
+        53,
+        245,
+        23
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recipient",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount_lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "fund_stake_rewards",
+      "docs": [
+        "Admin: prefund tier reward vault with $UAV and/or SOL."
+      ],
+      "discriminator": [
+        169,
+        253,
+        138,
+        121,
+        201,
+        176,
+        9,
+        127
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "tier",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  116,
+                  105,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "tier.tier_id",
+                "account": "StakeTier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "reward_uav_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "reward_vault"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "authority_uav_ata",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "uav_amount",
+          "type": "u64"
+        },
+        {
+          "name": "sol_lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "init_uav_nft_config",
+      "docs": [
+        "Create per-UAV NFT collection mint + policy config (admin)."
+      ],
+      "discriminator": [
+        112,
+        31,
+        46,
+        20,
+        166,
+        165,
+        192,
+        15
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "uav"
+          ]
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  99,
+                  102,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collection_mint",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  111,
+                  108,
+                  108,
+                  101,
+                  99,
+                  116,
+                  105,
+                  111,
+                  110,
+                  95,
+                  109,
+                  105,
+                  110,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "collection_metadata",
+          "writable": true
+        },
+        {
+          "name": "collection_master_edition",
+          "writable": true
+        },
+        {
+          "name": "collection_authority_ata",
+          "writable": true
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
       "args": []
+    },
+    {
+      "name": "initialize",
+      "docs": [
+        "Bootstrap protocol config. `authority` should be the treasury / admin key."
+      ],
+      "discriminator": [
+        175,
+        175,
+        109,
+        31,
+        13,
+        152,
+        155,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "protocol_name",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "instant_sell",
+      "docs": [
+        "Instant sell within window — burns/returns NFT, pays seller from vault with loss %."
+      ],
+      "discriminator": [
+        45,
+        174,
+        93,
+        204,
+        210,
+        186,
+        239,
+        229
+      ],
+      "accounts": [
+        {
+          "name": "seller",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "seller"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "seller"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "migrate_nft_config",
+      "docs": [
+        "Grow legacy nft_cfg accounts to include seller_fee_basis_points (admin)."
+      ],
+      "discriminator": [
+        232,
+        154,
+        216,
+        216,
+        39,
+        172,
+        206,
+        22
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "uav"
+          ]
+        },
+        {
+          "name": "uav",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  99,
+                  102,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "mint_partnership_nft",
+      "docs": [
+        "Mint partnership NFT to partner ATA (freeze if soulbound). Call after buy."
+      ],
+      "discriminator": [
+        238,
+        7,
+        41,
+        251,
+        56,
+        8,
+        165,
+        120
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "partner",
+          "docs": [
+            "Partner who receives the NFT (must match partnership.owner)"
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          },
+          "relations": [
+            "nft_config"
+          ]
+        },
+        {
+          "name": "nft_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  99,
+                  102,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "partner"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_mint",
+          "writable": true
+        },
+        {
+          "name": "partnership_nft",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partner_ata",
+          "writable": true
+        },
+        {
+          "name": "metadata",
+          "writable": true
+        },
+        {
+          "name": "master_edition",
+          "writable": true
+        },
+        {
+          "name": "collection_mint"
+        },
+        {
+          "name": "collection_metadata",
+          "writable": true
+        },
+        {
+          "name": "collection_master_edition",
+          "writable": true
+        },
+        {
+          "name": "token_record",
+          "writable": true
+        },
+        {
+          "name": "sysvar_instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        },
+        {
+          "name": "rent",
+          "address": "SysvarRent111111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        },
+        {
+          "name": "metadata_uri",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "reclaim_partnership_nft",
+      "docs": [
+        "Reclaim partnership NFT into program pool (escrow) — user signs on sell / exit."
+      ],
+      "discriminator": [
+        92,
+        95,
+        14,
+        244,
+        183,
+        77,
+        194,
+        71
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          },
+          "relations": [
+            "nft_config"
+          ]
+        },
+        {
+          "name": "nft_config",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  99,
+                  102,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "nft_mint"
+        },
+        {
+          "name": "partnership_nft",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  110,
+                  102,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "nft_mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner_ata",
+          "writable": true
+        },
+        {
+          "name": "escrow_ata",
+          "writable": true
+        },
+        {
+          "name": "metadata",
+          "writable": true
+        },
+        {
+          "name": "master_edition",
+          "writable": true
+        },
+        {
+          "name": "owner_token_record",
+          "writable": true
+        },
+        {
+          "name": "escrow_token_record",
+          "writable": true
+        },
+        {
+          "name": "sysvar_instructions",
+          "address": "Sysvar1nstructions1111111111111111111111111"
+        },
+        {
+          "name": "token_metadata_program",
+          "address": "metaqbxxUerdq28cj1RbAWkYQm3ybzjb6a8bt518x1s"
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "record_certificate",
+      "docs": [
+        "Anchor a certificate id + verify hash on-chain (memo-like event + account)."
+      ],
+      "discriminator": [
+        175,
+        9,
+        205,
+        132,
+        83,
+        119,
+        188,
+        220
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "owner"
+        },
+        {
+          "name": "partnership",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "owner"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "certificate",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  99,
+                  101,
+                  114,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "arg",
+                "path": "cert_id"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        },
+        {
+          "name": "cert_id",
+          "type": "string"
+        },
+        {
+          "name": "cert_hash",
+          "type": {
+            "array": [
+              "u8",
+              32
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "request_force_exit",
+      "docs": [
+        "User requests force-exit (locks partnership on-chain as pending_exit)."
+      ],
+      "discriminator": [
+        81,
+        188,
+        35,
+        40,
+        211,
+        128,
+        8,
+        60
+      ],
+      "accounts": [
+        {
+          "name": "partner",
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "partner"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "partner"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "resolve_force_exit",
+      "docs": [
+        "Admin resolves force-exit: accept (pay + close) or reject (restore)."
+      ],
+      "discriminator": [
+        161,
+        221,
+        198,
+        121,
+        174,
+        58,
+        92,
+        25
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "partner_wallet",
+          "writable": true
+        },
+        {
+          "name": "partnership",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  97,
+                  114,
+                  116,
+                  110,
+                  101,
+                  114,
+                  115,
+                  104,
+                  105,
+                  112
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              },
+              {
+                "kind": "account",
+                "path": "partner_wallet"
+              },
+              {
+                "kind": "arg",
+                "path": "partnership_index"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "partnership_index",
+          "type": "u64"
+        },
+        {
+          "name": "accept",
+          "type": "bool"
+        },
+        {
+          "name": "offer_lamports",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_holder_policy",
+      "docs": [
+        "Set minimum $UAV balance (raw units) required for buy_partnership. 0 = off."
+      ],
+      "discriminator": [
+        79,
+        44,
+        210,
+        209,
+        74,
+        215,
+        124,
+        92
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "holder_policy",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  104,
+                  111,
+                  108,
+                  100,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "min_uav_raw",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_nft_policy",
+      "docs": [
+        "Toggle transferable / marketplace / admin transfer / royalty (admin)."
+      ],
+      "discriminator": [
+        131,
+        30,
+        11,
+        162,
+        212,
+        137,
+        53,
+        62
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "uav"
+          ]
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          },
+          "relations": [
+            "nft_config"
+          ]
+        },
+        {
+          "name": "nft_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  110,
+                  102,
+                  116,
+                  95,
+                  99,
+                  102,
+                  103
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "transferable",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "marketplace_enabled",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "admin_can_transfer",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "minting_enabled",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "seller_fee_basis_points",
+          "type": {
+            "option": "u16"
+          }
+        }
+      ]
+    },
+    {
+      "name": "set_paused",
+      "docs": [
+        "Pause / unpause protocol (admin)."
+      ],
+      "discriminator": [
+        91,
+        60,
+        125,
+        192,
+        176,
+        225,
+        166,
+        218
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "set_reward_mint",
+      "docs": [
+        "Set / update platform $UAV reward mint + create program token vault ATA."
+      ],
+      "discriminator": [
+        163,
+        98,
+        152,
+        110,
+        111,
+        9,
+        56,
+        94
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "reward_config",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100,
+                  95,
+                  97,
+                  117,
+                  116,
+                  104,
+                  111,
+                  114,
+                  105,
+                  116,
+                  121
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "reward_authority"
+              },
+              {
+                "kind": "const",
+                "value": [
+                  6,
+                  221,
+                  246,
+                  225,
+                  215,
+                  101,
+                  161,
+                  147,
+                  217,
+                  203,
+                  225,
+                  70,
+                  206,
+                  235,
+                  121,
+                  172,
+                  28,
+                  180,
+                  133,
+                  237,
+                  95,
+                  91,
+                  55,
+                  145,
+                  58,
+                  140,
+                  245,
+                  133,
+                  126,
+                  255,
+                  0,
+                  169
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "associated_token_program",
+          "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "set_uav_daily_rewards",
+      "docs": [
+        "Set daily reward rates per slot (SOL lamports and/or $UAV raw). Either may be 0."
+      ],
+      "discriminator": [
+        62,
+        103,
+        28,
+        88,
+        133,
+        215,
+        213,
+        237
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "uav"
+          ]
+        },
+        {
+          "name": "uav",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_rates",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  97,
+                  116,
+                  101,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "uav"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "daily_sol_lamports",
+          "type": "u64"
+        },
+        {
+          "name": "daily_uav_raw",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_wallet_status",
+      "docs": [
+        "Ban / suspend a wallet on-chain (enforced on buy, claim, sell, force-exit)."
+      ],
+      "discriminator": [
+        96,
+        4,
+        217,
+        204,
+        241,
+        134,
+        42,
+        65
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "wallet"
+        },
+        {
+          "name": "wallet_gate",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "wallet"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "uav_banned",
+          "type": "bool"
+        },
+        {
+          "name": "claim_banned",
+          "type": "bool"
+        },
+        {
+          "name": "suspended_until",
+          "type": "i64"
+        }
+      ]
+    },
+    {
+      "name": "stake",
+      "docs": [
+        "User: lock `$UAV` into tier stake vault; opens a new indexed position."
+      ],
+      "discriminator": [
+        206,
+        176,
+        202,
+        18,
+        200,
+        209,
+        179,
+        108
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "tier",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  116,
+                  105,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "tier.tier_id",
+                "account": "StakeTier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_index_acc",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  105,
+                  100,
+                  120
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  112,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              },
+              {
+                "kind": "arg",
+                "path": "stake_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "stake_vault_authority"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "staker_ata",
+          "writable": true
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        },
+        {
+          "name": "stake_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "transfer_authority",
+      "docs": [
+        "Transfer protocol authority (e.g. rotate treasury)."
+      ],
+      "discriminator": [
+        48,
+        169,
+        76,
+        72,
+        229,
+        180,
+        55,
+        161
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "new_authority"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "unstake",
+      "docs": [
+        "User: return principal (minus early penalty → reward vault) and close position."
+      ],
+      "discriminator": [
+        90,
+        95,
+        107,
+        42,
+        205,
+        124,
+        50,
+        225
+      ],
+      "accounts": [
+        {
+          "name": "staker",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "tier",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  116,
+                  105,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "tier.tier_id",
+                "account": "StakeTier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "position",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  112,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              },
+              {
+                "kind": "arg",
+                "path": "stake_index"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_vault_authority",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "stake_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "stake_vault_authority"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "reward_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  114,
+                  101,
+                  119,
+                  97,
+                  114,
+                  100
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "tier"
+              }
+            ]
+          }
+        },
+        {
+          "name": "reward_uav_vault",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "account",
+                "path": "reward_vault"
+              },
+              {
+                "kind": "account",
+                "path": "token_program"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ],
+            "program": {
+              "kind": "const",
+              "value": [
+                140,
+                151,
+                37,
+                143,
+                78,
+                36,
+                137,
+                241,
+                187,
+                61,
+                16,
+                41,
+                20,
+                142,
+                13,
+                131,
+                11,
+                90,
+                19,
+                153,
+                218,
+                255,
+                16,
+                132,
+                4,
+                142,
+                123,
+                216,
+                219,
+                233,
+                248,
+                89
+              ]
+            }
+          }
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "staker_ata",
+          "writable": true
+        },
+        {
+          "name": "wallet_gate",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  119,
+                  97,
+                  108,
+                  108,
+                  101,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "staker"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "stake_index",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "update_stake_tier",
+      "docs": [
+        "Admin: update tier rates, capacity, accepting flag, early-unstake policy, etc."
+      ],
+      "discriminator": [
+        36,
+        87,
+        164,
+        224,
+        218,
+        47,
+        77,
+        16
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "tier",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  115,
+                  116,
+                  97,
+                  107,
+                  101,
+                  95,
+                  116,
+                  105,
+                  101,
+                  114
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "tier.tier_id",
+                "account": "StakeTier"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "name",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "linked_uav_id",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "lock_secs",
+          "type": {
+            "option": "u32"
+          }
+        },
+        {
+          "name": "max_total",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "min_stake",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "max_stake_per_position",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "daily_uav_per_m",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "daily_sol_per_m",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "accepting_stakes",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "early_unstake_allowed",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "penalty_until_secs",
+          "type": {
+            "option": {
+              "array": [
+                "u32",
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "penalty_bps",
+          "type": {
+            "option": {
+              "array": [
+                "u16",
+                4
+              ]
+            }
+          }
+        },
+        {
+          "name": "penalty_band_count",
+          "type": {
+            "option": "u8"
+          }
+        },
+        {
+          "name": "active",
+          "type": {
+            "option": "bool"
+          }
+        }
+      ]
+    },
+    {
+      "name": "update_uav",
+      "docs": [
+        "Update UAV listing (price, max, metadata URI, claim config flags)."
+      ],
+      "discriminator": [
+        33,
+        13,
+        231,
+        144,
+        172,
+        254,
+        22,
+        146
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "protocol"
+          ]
+        },
+        {
+          "name": "protocol",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  114,
+                  111,
+                  116,
+                  111,
+                  99,
+                  111,
+                  108
+                ]
+              }
+            ]
+          },
+          "relations": [
+            "uav"
+          ]
+        },
+        {
+          "name": "uav",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  117,
+                  97,
+                  118
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "protocol"
+              },
+              {
+                "kind": "account",
+                "path": "uav.uav_id",
+                "account": "UavAccount"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "price_lamports",
+          "type": {
+            "option": "u64"
+          }
+        },
+        {
+          "name": "max_slots",
+          "type": {
+            "option": "u16"
+          }
+        },
+        {
+          "name": "metadata_uri",
+          "type": {
+            "option": "string"
+          }
+        },
+        {
+          "name": "claim_open",
+          "type": {
+            "option": "bool"
+          }
+        },
+        {
+          "name": "transferable_nft",
+          "type": {
+            "option": "bool"
+          }
+        }
+      ]
     }
   ],
-  "accounts": [],
-  "events": [],
-  "errors": [],
-  "types": []
+  "accounts": [
+    {
+      "name": "CertificateRecord",
+      "discriminator": [
+        250,
+        87,
+        4,
+        127,
+        86,
+        3,
+        52,
+        240
+      ]
+    },
+    {
+      "name": "HolderPolicy",
+      "discriminator": [
+        73,
+        125,
+        112,
+        187,
+        24,
+        204,
+        168,
+        95
+      ]
+    },
+    {
+      "name": "PartnerIndex",
+      "discriminator": [
+        209,
+        87,
+        88,
+        102,
+        88,
+        181,
+        243,
+        183
+      ]
+    },
+    {
+      "name": "Partnership",
+      "discriminator": [
+        187,
+        189,
+        39,
+        22,
+        247,
+        244,
+        159,
+        165
+      ]
+    },
+    {
+      "name": "PartnershipNft",
+      "discriminator": [
+        247,
+        194,
+        89,
+        222,
+        110,
+        247,
+        253,
+        240
+      ]
+    },
+    {
+      "name": "Protocol",
+      "discriminator": [
+        45,
+        39,
+        101,
+        43,
+        115,
+        72,
+        131,
+        40
+      ]
+    },
+    {
+      "name": "RewardConfig",
+      "discriminator": [
+        163,
+        174,
+        98,
+        80,
+        230,
+        119,
+        69,
+        64
+      ]
+    },
+    {
+      "name": "StakeIndex",
+      "discriminator": [
+        121,
+        223,
+        5,
+        158,
+        48,
+        197,
+        201,
+        61
+      ]
+    },
+    {
+      "name": "StakePosition",
+      "discriminator": [
+        78,
+        165,
+        30,
+        111,
+        171,
+        125,
+        11,
+        220
+      ]
+    },
+    {
+      "name": "StakeTier",
+      "discriminator": [
+        158,
+        221,
+        72,
+        153,
+        54,
+        9,
+        48,
+        74
+      ]
+    },
+    {
+      "name": "UavAccount",
+      "discriminator": [
+        82,
+        222,
+        69,
+        98,
+        144,
+        125,
+        1,
+        96
+      ]
+    },
+    {
+      "name": "UavNftConfig",
+      "discriminator": [
+        155,
+        221,
+        80,
+        135,
+        134,
+        177,
+        237,
+        5
+      ]
+    },
+    {
+      "name": "UavRewardRates",
+      "discriminator": [
+        244,
+        205,
+        150,
+        127,
+        241,
+        210,
+        221,
+        8
+      ]
+    },
+    {
+      "name": "WalletGate",
+      "discriminator": [
+        51,
+        237,
+        18,
+        209,
+        95,
+        210,
+        164,
+        132
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "CertificateAnchored",
+      "discriminator": [
+        29,
+        71,
+        71,
+        236,
+        82,
+        191,
+        224,
+        143
+      ]
+    },
+    {
+      "name": "ForceExitRequested",
+      "discriminator": [
+        83,
+        216,
+        6,
+        72,
+        1,
+        158,
+        81,
+        227
+      ]
+    },
+    {
+      "name": "ForceExitResolved",
+      "discriminator": [
+        20,
+        70,
+        250,
+        104,
+        242,
+        231,
+        59,
+        237
+      ]
+    },
+    {
+      "name": "InstantSold",
+      "discriminator": [
+        127,
+        135,
+        201,
+        24,
+        249,
+        152,
+        241,
+        31
+      ]
+    },
+    {
+      "name": "NftPolicyUpdated",
+      "discriminator": [
+        79,
+        237,
+        250,
+        162,
+        39,
+        141,
+        160,
+        108
+      ]
+    },
+    {
+      "name": "PartnershipBought",
+      "discriminator": [
+        114,
+        197,
+        3,
+        215,
+        76,
+        218,
+        119,
+        99
+      ]
+    },
+    {
+      "name": "PartnershipNftAssigned",
+      "discriminator": [
+        92,
+        215,
+        21,
+        26,
+        207,
+        233,
+        247,
+        172
+      ]
+    },
+    {
+      "name": "PartnershipNftMinted",
+      "discriminator": [
+        214,
+        167,
+        14,
+        119,
+        93,
+        90,
+        106,
+        253
+      ]
+    },
+    {
+      "name": "PartnershipNftReclaimed",
+      "discriminator": [
+        68,
+        145,
+        145,
+        64,
+        227,
+        254,
+        176,
+        248
+      ]
+    },
+    {
+      "name": "RewardsClaimed",
+      "discriminator": [
+        75,
+        98,
+        88,
+        18,
+        219,
+        112,
+        88,
+        121
+      ]
+    },
+    {
+      "name": "SplitPaid",
+      "discriminator": [
+        223,
+        17,
+        5,
+        250,
+        228,
+        37,
+        72,
+        80
+      ]
+    },
+    {
+      "name": "UavNftConfigInitialized",
+      "discriminator": [
+        1,
+        219,
+        14,
+        253,
+        252,
+        14,
+        108,
+        251
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Paused",
+      "msg": "paused"
+    },
+    {
+      "code": 6001,
+      "name": "Unauthorized",
+      "msg": "unauth"
+    },
+    {
+      "code": 6002,
+      "name": "UavUnavailable",
+      "msg": "uav off"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidSlots",
+      "msg": "bad slots"
+    },
+    {
+      "code": 6004,
+      "name": "BadPartnershipIndex",
+      "msg": "bad pidx"
+    },
+    {
+      "code": 6005,
+      "name": "PartnershipNotActive",
+      "msg": "no partner"
+    },
+    {
+      "code": 6006,
+      "name": "ClaimClosed",
+      "msg": "claim off"
+    },
+    {
+      "code": 6007,
+      "name": "InstantSellClosed",
+      "msg": "sell off"
+    },
+    {
+      "code": 6008,
+      "name": "MathOverflow",
+      "msg": "overflow"
+    },
+    {
+      "code": 6009,
+      "name": "StringTooLong",
+      "msg": "str long"
+    },
+    {
+      "code": 6010,
+      "name": "ExitAlreadyPending",
+      "msg": "exit pend"
+    },
+    {
+      "code": 6011,
+      "name": "InvalidExitState",
+      "msg": "bad exit"
+    },
+    {
+      "code": 6012,
+      "name": "InsufficientVault",
+      "msg": "low vault"
+    },
+    {
+      "code": 6013,
+      "name": "NonTransferable",
+      "msg": "soulbound"
+    },
+    {
+      "code": 6014,
+      "name": "MissingTokenAccounts",
+      "msg": "no tokens"
+    },
+    {
+      "code": 6015,
+      "name": "WalletBanned",
+      "msg": "banned"
+    },
+    {
+      "code": 6016,
+      "name": "WalletSuspended",
+      "msg": "suspended"
+    },
+    {
+      "code": 6017,
+      "name": "ClaimExceedsAccrued",
+      "msg": "claim cap"
+    },
+    {
+      "code": 6018,
+      "name": "NftConfigMissing",
+      "msg": "no nft cfg"
+    },
+    {
+      "code": 6019,
+      "name": "NftAlreadyMinted",
+      "msg": "minted"
+    },
+    {
+      "code": 6020,
+      "name": "NftNotMinted",
+      "msg": "no mint"
+    },
+    {
+      "code": 6021,
+      "name": "NftTransfersDisabled",
+      "msg": "xfer off"
+    },
+    {
+      "code": 6022,
+      "name": "NftLocked",
+      "msg": "locked"
+    },
+    {
+      "code": 6023,
+      "name": "NftListed",
+      "msg": "listed"
+    },
+    {
+      "code": 6024,
+      "name": "MarketplaceDisabled",
+      "msg": "mkt off"
+    },
+    {
+      "code": 6025,
+      "name": "InvalidListing",
+      "msg": "bad list"
+    },
+    {
+      "code": 6026,
+      "name": "NftMismatch",
+      "msg": "nft mismatch"
+    },
+    {
+      "code": 6027,
+      "name": "NftMintingDisabled",
+      "msg": "mint off"
+    },
+    {
+      "code": 6028,
+      "name": "InsufficientHolderBalance",
+      "msg": "low bal"
+    },
+    {
+      "code": 6029,
+      "name": "InvalidAuction",
+      "msg": "bad auc"
+    },
+    {
+      "code": 6030,
+      "name": "AuctionNotEnded",
+      "msg": "auc open"
+    },
+    {
+      "code": 6031,
+      "name": "AuctionEnded",
+      "msg": "auc done"
+    },
+    {
+      "code": 6032,
+      "name": "BidTooLow",
+      "msg": "bid low"
+    },
+    {
+      "code": 6033,
+      "name": "AuctionHasBids",
+      "msg": "has bids"
+    },
+    {
+      "code": 6034,
+      "name": "StakingClosed",
+      "msg": "stake off"
+    },
+    {
+      "code": 6035,
+      "name": "StakeLocked",
+      "msg": "stake lock"
+    },
+    {
+      "code": 6036,
+      "name": "InvalidStakeAmount",
+      "msg": "stake amt"
+    },
+    {
+      "code": 6037,
+      "name": "StakeCapacity",
+      "msg": "stake cap"
+    },
+    {
+      "code": 6038,
+      "name": "StakeNotActive",
+      "msg": "stake gone"
+    },
+    {
+      "code": 6039,
+      "name": "InvalidPenaltyBands",
+      "msg": "bad bands"
+    },
+    {
+      "code": 6040,
+      "name": "StakeRatesFrozen",
+      "msg": "stake rates frozen"
+    }
+  ],
+  "types": [
+    {
+      "name": "CertificateAnchored",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "cert_id",
+            "type": "string"
+          },
+          {
+            "name": "cert_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "CertificateRecord",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "cert_id",
+            "type": "string"
+          },
+          {
+            "name": "cert_hash",
+            "type": {
+              "array": [
+                "u8",
+                32
+              ]
+            }
+          },
+          {
+            "name": "recorded_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ForceExitRequested",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "partner",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ForceExitResolved",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "partner",
+            "type": "pubkey"
+          },
+          {
+            "name": "accepted",
+            "type": "bool"
+          },
+          {
+            "name": "offer_lamports",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "HolderPolicy",
+      "docs": [
+        "Minimum $UAV holder balance for buy_partnership. PDA: [\"holder\", protocol]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "protocol",
+            "type": "pubkey"
+          },
+          {
+            "name": "min_uav_raw",
+            "docs": [
+              "Raw token units (same decimals as reward mint). 0 = disabled."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "InstantSold",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "seller",
+            "type": "pubkey"
+          },
+          {
+            "name": "payout",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "NftPolicyUpdated",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "transferable",
+            "type": "bool"
+          },
+          {
+            "name": "marketplace_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "admin_can_transfer",
+            "type": "bool"
+          },
+          {
+            "name": "minting_enabled",
+            "type": "bool"
+          },
+          {
+            "name": "seller_fee_basis_points",
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnerIndex",
+      "docs": [
+        "Per-(uav, owner) counter so a wallet can hold many partnerships on one UAV.",
+        "PDA: [\"pidx\", uav, owner]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "next",
+            "docs": [
+              "Next partnership index to allocate (0, 1, 2, …)."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Partnership",
+      "docs": [
+        "One purchased partnership (usually 1 slot). PDA: [\"partnership\", uav, owner, index_le]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "slots",
+            "type": "u16"
+          },
+          {
+            "name": "entry_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "PartnershipStatus"
+              }
+            }
+          },
+          {
+            "name": "nft_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "bought_at",
+            "type": "i64"
+          },
+          {
+            "name": "last_claim_at",
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnershipBought",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "buyer",
+            "type": "pubkey"
+          },
+          {
+            "name": "slots",
+            "type": "u16"
+          },
+          {
+            "name": "lamports",
+            "type": "u64"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnershipNft",
+      "docs": [
+        "On-chain registry for one partnership NFT. PDA: [\"pnft\", mint]",
+        "Source of truth for ownership + lock/list flags (SPL alone is not enough for policy)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "partnership",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "edition",
+            "type": "u64"
+          },
+          {
+            "name": "frozen",
+            "type": "bool"
+          },
+          {
+            "name": "listed",
+            "type": "bool"
+          },
+          {
+            "name": "locked_by_admin",
+            "type": "bool"
+          },
+          {
+            "name": "metadata_uri",
+            "docs": [
+              "Off-chain JSON (Storage) — image, mission, uav code, owner wallet, etc."
+            ],
+            "type": "string"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnershipNftAssigned",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "partner",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnershipNftMinted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "partner",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "edition",
+            "type": "u64"
+          },
+          {
+            "name": "frozen",
+            "type": "bool"
+          },
+          {
+            "name": "metadata_uri",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnershipNftReclaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PartnershipStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "PendingExit"
+          },
+          {
+            "name": "Sold"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Protocol",
+      "docs": [
+        "Global protocol config — one account, authority = treasury / admin."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          },
+          {
+            "name": "uav_count",
+            "type": "u32"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RewardConfig",
+      "docs": [
+        "Platform reward mint ($UAV) + bumps for token vault authority PDA."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "protocol",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "authority_bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "RewardsClaimed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "partner",
+            "type": "pubkey"
+          },
+          {
+            "name": "lamports",
+            "type": "u64"
+          },
+          {
+            "name": "uav_amount",
+            "type": "u64"
+          },
+          {
+            "name": "note",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "SplitPaid",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "recipient",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakeIndex",
+      "docs": [
+        "Per-(tier, owner) counter for multi-position stakes.",
+        "PDA: [\"sidx\", tier, owner]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tier",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "next",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakePosition",
+      "docs": [
+        "One stake position. PDA: [\"spos\", tier, owner, index_le]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "tier",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "index",
+            "type": "u64"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "started_at",
+            "type": "i64"
+          },
+          {
+            "name": "unlock_at",
+            "type": "i64"
+          },
+          {
+            "name": "last_claim_at",
+            "type": "i64"
+          },
+          {
+            "name": "claimed_uav",
+            "type": "u64"
+          },
+          {
+            "name": "claimed_sol",
+            "type": "u64"
+          },
+          {
+            "name": "status",
+            "type": {
+              "defined": {
+                "name": "StakeStatus"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakeStatus",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Active"
+          },
+          {
+            "name": "Closed"
+          }
+        ]
+      }
+    },
+    {
+      "name": "StakeTier",
+      "docs": [
+        "Stake tier config. PDA: [\"stake_tier\", protocol, tier_id]",
+        "Principal sits in stake vault ATA; rewards in reward vault (SOL lamports + $UAV ATA)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "protocol",
+            "type": "pubkey"
+          },
+          {
+            "name": "tier_id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "linked_uav_id",
+            "docs": [
+              "Off-chain / Hangar link — empty if none. Does not require UavAccount."
+            ],
+            "type": "string"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "lock_secs",
+            "type": "u32"
+          },
+          {
+            "name": "max_total",
+            "docs": [
+              "0 = unlimited capacity"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "total_staked",
+            "type": "u64"
+          },
+          {
+            "name": "min_stake",
+            "type": "u64"
+          },
+          {
+            "name": "max_stake_per_position",
+            "docs": [
+              "0 = no per-position max"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "daily_uav_per_m",
+            "docs": [
+              "$UAV raw accrued per 1e6 staked raw per day"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "daily_sol_per_m",
+            "docs": [
+              "Lamports accrued per 1e6 staked raw per day"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "accepting_stakes",
+            "type": "bool"
+          },
+          {
+            "name": "early_unstake_allowed",
+            "type": "bool"
+          },
+          {
+            "name": "penalty_band_count",
+            "type": "u8"
+          },
+          {
+            "name": "penalty_until_secs",
+            "docs": [
+              "Elapsed secs from stake start (exclusive upper bound per band)"
+            ],
+            "type": {
+              "array": [
+                "u32",
+                4
+              ]
+            }
+          },
+          {
+            "name": "penalty_bps",
+            "type": {
+              "array": [
+                "u16",
+                4
+              ]
+            }
+          },
+          {
+            "name": "stake_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "reward_vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UavAccount",
+      "docs": [
+        "Per-UAV on-chain state (PDA seeds: [\"uav\", protocol, uav_id])"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "protocol",
+            "type": "pubkey"
+          },
+          {
+            "name": "uav_id",
+            "type": "string"
+          },
+          {
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "metadata_uri",
+            "type": "string"
+          },
+          {
+            "name": "price_lamports",
+            "type": "u64"
+          },
+          {
+            "name": "max_slots",
+            "type": "u16"
+          },
+          {
+            "name": "slots_sold",
+            "type": "u16"
+          },
+          {
+            "name": "vault_bump",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "claim_open",
+            "type": "bool"
+          },
+          {
+            "name": "transferable_nft",
+            "type": "bool"
+          },
+          {
+            "name": "instant_sell_loss_bps",
+            "type": "u16"
+          },
+          {
+            "name": "instant_sell_window_secs",
+            "type": "u32"
+          },
+          {
+            "name": "nft_collection",
+            "type": "pubkey"
+          },
+          {
+            "name": "total_sol_in",
+            "type": "u64"
+          },
+          {
+            "name": "total_sol_out",
+            "type": "u64"
+          },
+          {
+            "name": "active",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UavNftConfig",
+      "docs": [
+        "Per-UAV NFT collection + policy. PDA: [\"nft_cfg\", uav]",
+        "Mint/freeze authority is PDA: [\"nft_auth\", uav]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "authority_bump",
+            "type": "u8"
+          },
+          {
+            "name": "transferable",
+            "docs": [
+              "When false, partnership NFTs stay locked (soulbound) — peer transfer blocked."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "marketplace_enabled",
+            "docs": [
+              "When true, list/buy listing instructions are allowed."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "admin_can_transfer",
+            "docs": [
+              "Admin can always move / reassign regardless of transferable (custody)."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "minting_enabled",
+            "docs": [
+              "When false, mint_partnership_nft is disabled (core buy/claim unaffected)."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "next_edition",
+            "type": "u64"
+          },
+          {
+            "name": "total_minted",
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "seller_fee_basis_points",
+            "docs": [
+              "Metaplex seller fee in basis points (0..=10000). Admin-configurable per UAV."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "rule_set",
+            "docs": [
+              "Metaplex Token Auth Rules set (optional). Transfers require uav_fun program authority."
+            ],
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UavNftConfigInitialized",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection_mint",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "UavRewardRates",
+      "docs": [
+        "Per-UAV daily reward schedule (PDA: [\"rates\", uav]).",
+        "Either rate may be 0 (SOL-only, $UAV-only, both, or none)."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "uav",
+            "type": "pubkey"
+          },
+          {
+            "name": "daily_sol_lamports",
+            "docs": [
+              "Lamports per partnership slot per day"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "daily_uav_raw",
+            "docs": [
+              "$UAV raw token units per partnership slot per day"
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "WalletGate",
+      "docs": [
+        "Per-wallet on-chain gate (ban / suspend). PDA: [\"wallet\", protocol, wallet]"
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "protocol",
+            "type": "pubkey"
+          },
+          {
+            "name": "wallet",
+            "type": "pubkey"
+          },
+          {
+            "name": "uav_banned",
+            "type": "bool"
+          },
+          {
+            "name": "claim_banned",
+            "type": "bool"
+          },
+          {
+            "name": "suspended_until",
+            "docs": [
+              "Unix timestamp; 0 = not suspended"
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    }
+  ]
 }

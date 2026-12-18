@@ -378,3 +378,156 @@ impl NftAuction {
         8 + 32 + 32 + 32 + 8 + 8 + 32 + 8 + 1 + 1 + 8 + 1
     }
 }
+
+// ── Staking (append-only; does not alter partnership / NFT layouts) ─────────
+
+/// Max early-unstake penalty bands per tier.
+pub const STAKE_PENALTY_BANDS: usize = 4;
+
+/// Stake tier config. PDA: ["stake_tier", protocol, tier_id]
+/// Principal sits in stake vault ATA; rewards in reward vault (SOL lamports + $UAV ATA).
+#[account]
+pub struct StakeTier {
+    pub protocol: Pubkey,
+    pub tier_id: String,
+    pub name: String,
+    /// Off-chain / Hangar link — empty if none. Does not require UavAccount.
+    pub linked_uav_id: String,
+    pub mint: Pubkey,
+    pub lock_secs: u32,
+    /// 0 = unlimited capacity
+    pub max_total: u64,
+    pub total_staked: u64,
+    pub min_stake: u64,
+    /// 0 = no per-position max
+    pub max_stake_per_position: u64,
+    /// $UAV raw accrued per 1e6 staked raw per day
+    pub daily_uav_per_m: u64,
+    /// Lamports accrued per 1e6 staked raw per day
+    pub daily_sol_per_m: u64,
+    pub accepting_stakes: bool,
+    pub early_unstake_allowed: bool,
+    pub penalty_band_count: u8,
+    /// Elapsed secs from stake start (exclusive upper bound per band)
+    pub penalty_until_secs: [u32; STAKE_PENALTY_BANDS],
+    pub penalty_bps: [u16; STAKE_PENALTY_BANDS],
+    pub stake_vault_bump: u8,
+    pub reward_vault_bump: u8,
+    pub bump: u8,
+    pub active: bool,
+}
+
+impl StakeTier {
+    pub const MAX_ID: usize = 32;
+    pub const MAX_NAME: usize = 64;
+    pub const MAX_UAV_ID: usize = 32;
+
+    pub fn space() -> usize {
+        8 + 32
+            + 4 + Self::MAX_ID
+            + 4 + Self::MAX_NAME
+            + 4 + Self::MAX_UAV_ID
+            + 32
+            + 4
+            + 8
+            + 8
+            + 8
+            + 8
+            + 8
+            + 8
+            + 1
+            + 1
+            + 1
+            + (4 * STAKE_PENALTY_BANDS)
+            + (2 * STAKE_PENALTY_BANDS)
+            + 1
+            + 1
+            + 1
+            + 1
+    }
+
+    /// Accrue rewards since last_claim_at for `amount` staked raw units.
+    pub fn accrued(&self, amount: u64, last_claim_at: i64, now: i64) -> (u64, u64) {
+        let elapsed = now.saturating_sub(last_claim_at).max(0) as u128;
+        let amount = amount as u128;
+        let den = 86_400u128 * 1_000_000u128;
+        let sol = (self.daily_sol_per_m as u128)
+            .saturating_mul(amount)
+            .saturating_mul(elapsed)
+            / den;
+        let uav = (self.daily_uav_per_m as u128)
+            .saturating_mul(amount)
+            .saturating_mul(elapsed)
+            / den;
+        (
+            u64::try_from(sol.min(u64::MAX as u128)).unwrap_or(u64::MAX),
+            u64::try_from(uav.min(u64::MAX as u128)).unwrap_or(u64::MAX),
+        )
+    }
+
+    /// Penalty bps if unstaking at `now` before unlock. Returns None if early exit blocked.
+    pub fn early_penalty_bps(&self, started_at: i64, unlock_at: i64, now: i64) -> Option<u16> {
+        if now >= unlock_at {
+            return Some(0);
+        }
+        if !self.early_unstake_allowed {
+            return None;
+        }
+        let elapsed = now.saturating_sub(started_at).max(0) as u32;
+        let n = self.penalty_band_count.min(STAKE_PENALTY_BANDS as u8) as usize;
+        for i in 0..n {
+            if elapsed < self.penalty_until_secs[i] {
+                return Some(self.penalty_bps[i]);
+            }
+        }
+        if n > 0 {
+            Some(self.penalty_bps[n - 1])
+        } else {
+            Some(0)
+        }
+    }
+}
+
+/// Per-(tier, owner) counter for multi-position stakes.
+/// PDA: ["sidx", tier, owner]
+#[account]
+pub struct StakeIndex {
+    pub tier: Pubkey,
+    pub owner: Pubkey,
+    pub next: u64,
+    pub bump: u8,
+}
+
+impl StakeIndex {
+    pub fn space() -> usize {
+        8 + 32 + 32 + 8 + 1
+    }
+}
+
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq)]
+pub enum StakeStatus {
+    Active,
+    Closed,
+}
+
+/// One stake position. PDA: ["spos", tier, owner, index_le]
+#[account]
+pub struct StakePosition {
+    pub tier: Pubkey,
+    pub owner: Pubkey,
+    pub index: u64,
+    pub amount: u64,
+    pub started_at: i64,
+    pub unlock_at: i64,
+    pub last_claim_at: i64,
+    pub claimed_uav: u64,
+    pub claimed_sol: u64,
+    pub status: StakeStatus,
+    pub bump: u8,
+}
+
+impl StakePosition {
+    pub fn space() -> usize {
+        8 + 32 + 32 + 8 + 8 + 8 + 8 + 8 + 8 + 8 + 1 + 1
+    }
+}

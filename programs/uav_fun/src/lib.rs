@@ -219,4 +219,107 @@ pub mod uav_fun {
     pub fn assign_pooled_nft(ctx: Context<AssignPooledNft>, partnership_index: u64) -> Result<()> {
         instructions::nft_pool::handler_assign(ctx, partnership_index)
     }
+
+    // ── Staking (append-only; legacy partnership ix unchanged) ─────────────
+
+    /// Admin: create a $UAV stake tier + stake vault ATA + reward vault (SOL + $UAV ATA).
+    pub fn create_stake_tier(
+        ctx: Context<CreateStakeTier>,
+        tier_id: String,
+        name: String,
+        linked_uav_id: String,
+        lock_secs: u32,
+        max_total: u64,
+        min_stake: u64,
+        max_stake_per_position: u64,
+        daily_uav_per_m: u64,
+        daily_sol_per_m: u64,
+        early_unstake_allowed: bool,
+        penalty_until_secs: [u32; 4],
+        penalty_bps: [u16; 4],
+        penalty_band_count: u8,
+    ) -> Result<()> {
+        instructions::stake::handler_create(
+            ctx,
+            tier_id,
+            name,
+            linked_uav_id,
+            lock_secs,
+            max_total,
+            min_stake,
+            max_stake_per_position,
+            daily_uav_per_m,
+            daily_sol_per_m,
+            early_unstake_allowed,
+            penalty_until_secs,
+            penalty_bps,
+            penalty_band_count,
+        )
+    }
+
+    /// Admin: update tier rates, capacity, accepting flag, early-unstake policy, etc.
+    pub fn update_stake_tier(
+        ctx: Context<UpdateStakeTier>,
+        name: Option<String>,
+        linked_uav_id: Option<String>,
+        lock_secs: Option<u32>,
+        max_total: Option<u64>,
+        min_stake: Option<u64>,
+        max_stake_per_position: Option<u64>,
+        daily_uav_per_m: Option<u64>,
+        daily_sol_per_m: Option<u64>,
+        accepting_stakes: Option<bool>,
+        early_unstake_allowed: Option<bool>,
+        penalty_until_secs: Option<[u32; 4]>,
+        penalty_bps: Option<[u16; 4]>,
+        penalty_band_count: Option<u8>,
+        active: Option<bool>,
+    ) -> Result<()> {
+        instructions::stake::handler_update(
+            ctx,
+            name,
+            linked_uav_id,
+            lock_secs,
+            max_total,
+            min_stake,
+            max_stake_per_position,
+            daily_uav_per_m,
+            daily_sol_per_m,
+            accepting_stakes,
+            early_unstake_allowed,
+            penalty_until_secs,
+            penalty_bps,
+            penalty_band_count,
+            active,
+        )
+    }
+
+    /// Admin: prefund tier reward vault with $UAV and/or SOL.
+    pub fn fund_stake_rewards(
+        ctx: Context<FundStakeRewards>,
+        uav_amount: u64,
+        sol_lamports: u64,
+    ) -> Result<()> {
+        instructions::stake::handler_fund(ctx, uav_amount, sol_lamports)
+    }
+
+    /// User: lock `$UAV` into tier stake vault; opens a new indexed position.
+    pub fn stake(ctx: Context<Stake>, amount: u64, stake_index: u64) -> Result<()> {
+        instructions::stake::handler_stake(ctx, amount, stake_index)
+    }
+
+    /// User: claim accrued rewards from tier reward vault ($UAV and/or SOL).
+    pub fn claim_stake_rewards(
+        ctx: Context<ClaimStakeRewards>,
+        stake_index: u64,
+        sol_lamports: u64,
+        uav_amount: u64,
+    ) -> Result<()> {
+        instructions::stake::handler_claim_stake(ctx, stake_index, sol_lamports, uav_amount)
+    }
+
+    /// User: return principal (minus early penalty → reward vault) and close position.
+    pub fn unstake(ctx: Context<Unstake>, stake_index: u64) -> Result<()> {
+        instructions::stake::handler_unstake(ctx, stake_index)
+    }
 }

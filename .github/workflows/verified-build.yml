@@ -1,6 +1,4 @@
-﻿# Deterministic build + optional on-chain verify (OtterSec / Explorer)
-# https://github.com/solana-foundation/solana-verifiable-build
-# https://solana.com/docs/programs/verified-builds
+# Deterministic SBPFv3 build + optional on-chain verify (OtterSec / Explorer)
 name: verified-build
 
 on:
@@ -18,6 +16,7 @@ env:
   PROGRAM_ID: 8B1ErpJ5h4PakrQ5N7fb7yJZ3NkmDkaaL7G42cAguAv
   LIBRARY_NAME: uav_fun
   CARGO_TERM_COLOR: always
+  VERIFY_BASE_IMAGE: solanafoundation/solana-verifiable-build:4.3.0
 
 jobs:
   build:
@@ -35,11 +34,12 @@ jobs:
           echo "$HOME/.cargo/bin" >> "$GITHUB_PATH"
           solana-verify --version
 
-      - name: Deterministic build (Docker)
+      - name: Deterministic build SBPFv3 (Docker)
         run: |
           solana-verify build \
+            --arch v3 \
             --library-name "${{ env.LIBRARY_NAME }}" \
-            --base-image solanafoundation/solana-verifiable-build:3.1.14
+            --base-image "${{ env.VERIFY_BASE_IMAGE }}"
 
       - name: Hash artifact
         id: hash
@@ -48,6 +48,14 @@ jobs:
           echo "executable_hash=$HASH" >> "$GITHUB_OUTPUT"
           echo "Executable hash: $HASH"
           solana-verify get-program-hash -um "${{ env.PROGRAM_ID }}" || true
+          python3 - <<'PY'
+          import struct
+          from pathlib import Path
+          d=Path("target/deploy/uav_fun.so").read_bytes()
+          # ELF64 e_flags at offset 48
+          flags=struct.unpack_from("<I", d, 48)[0]
+          print(f"bytes={len(d)} e_flags={hex(flags)}")
+          PY
 
       - name: Upload .so
         uses: actions/upload-artifact@v4
@@ -56,7 +64,6 @@ jobs:
           path: target/deploy/${{ env.LIBRARY_NAME }}.so
           if-no-files-found: error
 
-      # Optional: repo secrets SOLANA_KEYPAIR (upgrade-authority JSON) + SOLANA_RPC
       - name: Upload verification PDA + remote job
         env:
           SOLANA_KEYPAIR: ${{ secrets.SOLANA_KEYPAIR }}
@@ -65,8 +72,6 @@ jobs:
           set -euo pipefail
           if [ -z "${SOLANA_KEYPAIR:-}" ]; then
             echo "SOLANA_KEYPAIR secret yok — sadece build artifact uretildi."
-            echo "Explorer verify icin Docker ile: bash scripts/verify-mainnet.sh"
-            echo "veya GitHub secret SOLANA_KEYPAIR + SOLANA_RPC ekleyip workflow'u tekrar calistir."
             exit 0
           fi
           RPC="${SOLANA_RPC:-https://api.mainnet-beta.solana.com}"
@@ -74,13 +79,14 @@ jobs:
           chmod 600 /tmp/authority.json
           UPLOADER=$(solana-keygen pubkey /tmp/authority.json)
           echo "uploader=$UPLOADER"
-          # Workspace root = repo root (Cargo.lock burada). --mount-path programs YANLIS.
           printf 'y\n' | solana-verify verify-from-repo \
+            --arch v3 \
             --url "$RPC" \
             --program-id "${{ env.PROGRAM_ID }}" \
             --library-name "${{ env.LIBRARY_NAME }}" \
             --keypair /tmp/authority.json \
             --commit-hash "${{ github.sha }}" \
+            --base-image "${{ env.VERIFY_BASE_IMAGE }}" \
             "https://github.com/${{ github.repository }}"
           solana-verify remote submit-job \
             --program-id "${{ env.PROGRAM_ID }}" \

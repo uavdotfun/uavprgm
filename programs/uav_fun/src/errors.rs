@@ -70,4 +70,19 @@ pub enum UavError {
     BidTooLow,
     #[msg("has bids")]
     AuctionHasBids,
+    #[msg("stake off")]
+    StakingClosed,
+    #[msg("stake lock")]
+    StakeLocked,
+    #[msg("stake amt")]
+    InvalidStakeAmount,
+    #[msg("stake cap")]
+    StakeCapacity,
+    #[msg("stake gone")]
+    StakeNotActive,
+    #[msg("bad bands")]
+    InvalidPenaltyBands,
+    /// Reward rates cannot change while capital is staked (prevents retroactive accrual).
+    #[msg("stake rates frozen")]
+    StakeRatesFrozen,
 }

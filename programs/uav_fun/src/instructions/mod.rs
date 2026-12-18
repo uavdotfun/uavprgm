@@ -27,6 +27,7 @@ pub mod set_holder_policy;
 // TODO(mainnet-size): auction_nft parked — re-enable when treasury allows
 // pub mod auction_nft;
 pub mod nft_pool;
+pub mod stake;
 
 pub use initialize::*;
 pub use create_uav::*;
@@ -52,3 +53,4 @@ pub use set_holder_policy::*;
 // pub use marketplace_nft::*;
 // pub use auction_nft::*;
 pub use nft_pool::*;
+pub use stake::*;
